@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Edit Company";
+
     Layout = "_AdminLayout";
 }
 
@@ -12,7 +13,9 @@
 
         <div>
             <h1>Edit Company</h1>
+
             <p>Update the company information.</p>
+
         </div>
 
         <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Back to Companies</a>
@@ -27,11 +30,14 @@
         <div class="company-form-header">
 
             <div class="company-form-icon">
+
                 <i class="bi bi-pencil-square"></i>
             </div>
 
             <div>
+
                 <h4>Company Information</h4>
+
                 <p>Update the company's information below.</p>
             </div>
 
@@ -51,7 +57,9 @@
             <div class="mb-4">
 
                 <label asp-for="Name" class="form-label">Company Name    <span id="nameStart"></span> </label>
+
                 <input asp-for="Name" class="form-control" placeholder="Enter company name" id="companyName" />
+
                 <span asp-validation-for="Name" class="text-danger"></span>
 
             </div>
@@ -61,8 +69,11 @@
             <div class="mb-4">
 
                 <label asp-for="Description" class="form-label">Description     <span id="descStart"></span></label>
+
                 <textarea asp-for="Description" class="form-control" rows="4" placeholder="Enter company description" id="description"></textarea>
+
                 <span asp-validation-for="Description" class="text-danger"></span>
+
 
             </div>
 
@@ -73,7 +84,9 @@
                 <div class="col-12 col-md-6 mb-4">
 
                     <label asp-for="Phone" class="form-label">Company Phone Number     <span id="phoneStart"></span></label>
+
                     <input asp-for="Phone" class="form-control" placeholder="Enter phone number" id="phone"/>
+
                     <span asp-validation-for="Phone" class="text-danger"></span>
 
                 </div>
@@ -82,7 +95,9 @@
                 <div class="col-12 col-md-6 mb-4">
 
                     <label asp-for="Email" class="form-label">Company Email     <span id="emailStart"></span></label>
+
                     <input asp-for="Email" class="form-control" placeholder="Enter email address" id="email" />
+
                     <span asp-validation-for="Email" class="text-danger"> </span>
 
                 </div>
@@ -96,6 +111,7 @@
                 <label asp-for="Address" class="form-label">Address    <span id="addressStart"></span></label>
 
                 <input asp-for="Address" class="form-control" placeholder="Enter company address" id="address"/>
+
                 <span asp-validation-for="Address" class="text-danger"> </span>
 
             </div>
@@ -107,6 +123,7 @@
                 <label asp-for="CreatedDate" class="form-label"></label>
 
                 <input asp-for="CreatedDate" class="form-control" readonly />
+
                 <span asp-validation-for="CreatedDate" class="text-danger"></span>
 
             </div>

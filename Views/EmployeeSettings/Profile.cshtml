@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "My Profile";
+
     Layout = "_EmployeeLayout";
 }
 
@@ -9,20 +10,24 @@
 
     <!-- Page header -->
     <div class="mb-4">
+
         <h2><i class="bi bi-person-circle me-2"></i>My Profile</h2>
+
         <p class="text-muted">Manage your personal information and account details.</p>
+
     </div>
 
-    @if (TempData["SuccessMessage"] != null)
-    {
-        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
-    }
+   
 
     <!-- Employee profile form -->
     <div class="card shadow-sm border-0">
+
         <div class="card-body p-4">
+
             <form asp-action="Profile" method="post">
+
                 @Html.AntiForgeryToken()
+
                 <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
                 <div class="row g-3">
@@ -60,12 +65,14 @@
 
                 <!-- Form actions -->
                 <div class="d-flex gap-2 flex-wrap mt-4">
+
+
                     <button type="submit" class="btn btn-primary">
                         <i class="bi bi-check-circle me-1"></i>Save Changes
                     </button>
-                    <a asp-action="ChangePassword" class="btn btn-outline-secondary">
-                        <i class="bi bi-lock me-1"></i>Change Password
-                    </a>
+
+
+                    <a asp-action="ChangePassword" class="btn btn-outline-secondary"><i class="bi bi-lock me-1"></i>Change Password</a>
                 </div>
             </form>
         </div>

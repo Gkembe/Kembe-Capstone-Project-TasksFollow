@@ -25,18 +25,6 @@
         </a>
     </div>
 
-    <!-- Success and Error Messages -->
-    @if (TempData["ErrorReply"] != null)
-    {
-        <div class="alert alert-danger">@TempData["ErrorReply"]</div>
-    }
-   
-    @if (TempData["ErrorComment"] != null)
-    {
-        <div class="alert alert-danger">@TempData["ErrorComment"]</div>
-    }
-   
-
     <!-- Task Information -->
     <div class="manager-details-card mb-4">
         <div class="manager-details-header">

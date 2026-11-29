@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "My Tasks";
+
     Layout = "_EmployeeLayout";
 }
 
@@ -16,11 +17,7 @@
         <span class="badge bg-primary">@Model.Count() Tasks</span>
     </div>
 
-    @if (TempData["SuccessMessage"] != null)
-    {
-        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
-    }
-
+  
     <!-- FILTERS -->
     <div class="card shadow-sm mb-4">
         <div class="card-body">

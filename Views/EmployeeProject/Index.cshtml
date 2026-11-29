@@ -48,8 +48,11 @@
                         <select name="status" class="form-select">
 
                             <option value="" selected="@(ViewBag.Status == "")">All Statuses</option>
+
                             <option value="Not Started" selected="@(ViewBag.Status == "Not Started")">Not Started</option>
+
                             <option value="In Progress" selected="@(ViewBag.Status == "In Progress")">In Progress</option>
+
                             <option value="Completed" selected="@(ViewBag.Status == "Completed")">Completed</option>
 
                         </select>
@@ -65,9 +68,7 @@
                     <div class="col-12">
 
 
-                        <a asp-action="Index" class="btn btn-outline-secondary">
-                            <i class="bi bi-arrow-clockwise"></i> Reset
-                        </a>
+                        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-clockwise"></i> Reset</a>
 
                     </div>
 

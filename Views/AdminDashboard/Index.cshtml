@@ -38,6 +38,7 @@
                 <div>
 
                     <p>Active Companies</p>
+
                     <h3>@Model.ActiveCompanies</h3>
                 </div>
             </div>
@@ -271,7 +272,9 @@
 
 
                 <div class="dashboard-stat">
+
                     <span>Payments This Month</span>
+
                     <strong>@Model.PaymentsThisMonth</strong>
                 </div>
 
@@ -320,10 +323,15 @@
                         {
                             <tr>
                                 <td>@payment.Company.Name</td>
+
                                 <td>@payment.SubscriptionPlan.Name</td>
+
                                 <td><strong>$@payment.AmountPaid.ToString("0.00")</strong></td>
+
                                 <td>@payment.MonthsPaid</td>
+
                                 <td class="text-nowrap">@payment.PaymentDate.ToString("MMM dd, yyyy")</td>
+
                                 <td class="text-nowrap">@payment.CoverageEndDate.ToString("MMM dd, yyyy")</td>
                             </tr>
                         }
@@ -367,14 +375,14 @@
                                 <td>@payment.SubscriptionPlan.Name</td>
 
                                 <td class="text-nowrap">@payment.CoverageEndDate.ToString("MMM dd, yyyy")</td>
+
                                 <td><span class="dashboard-warning">@daysRemaining days</span></td>
 
                                 <td class="text-end">
 
 
-                                    <a asp-controller="Company" asp-action="Details" asp-route-id="@payment.CompanyId" class="btn btn-sm btn-outline-primary">
-                                        View
-                                    </a>
+                                    <a asp-controller="Company" asp-action="Details" asp-route-id="@payment.CompanyId" class="btn btn-sm btn-outline-primary">View</a>
+
                                 </td>
 
                             </tr>
@@ -399,23 +407,15 @@
 
         <div class="dashboard-quick-actions">
 
-            <a asp-controller="Company" asp-action="Create" class="btn btn-primary">
-                 Add Company
-            </a>
+            <a asp-controller="Company" asp-action="Create" class="btn btn-primary">Add Company</a>
 
 
-            <a asp-controller="Manager" asp-action="Index" class="btn btn-outline-primary">
-              Managers
-            </a>
+            <a asp-controller="Manager" asp-action="Index" class="btn btn-outline-primary">Managers</a>
 
 
-            <a asp-controller="Payment" asp-action="Index" class="btn btn-outline-primary">
-            Payments
-            </a>
+            <a asp-controller="Payment" asp-action="Index" class="btn btn-outline-primary">Payments</a>
 
-            <a asp-controller="Payment" asp-action="Plans" class="btn btn-outline-primary">
-                Manage Plans
-            </a>
+            <a asp-controller="Payment" asp-action="Plans" class="btn btn-outline-primary">Manage Plans</a>
 
 
         </div>

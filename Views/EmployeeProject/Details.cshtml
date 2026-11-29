@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Project Details";
+
     Layout = "_EmployeeLayout";
 
     var assignments = ViewBag.MyAssignments as List<TasksFollow.Models.TaskAssignment> ?? new List<TasksFollow.Models.TaskAssignment>();
@@ -19,9 +20,8 @@
         </div>
 
 
-        <a asp-action="Index" class="btn btn-outline-secondary">
-            <i class="bi bi-arrow-left"></i> Back to Projects
-        </a>
+        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back to Projects</a>
+
     </div>
 
 

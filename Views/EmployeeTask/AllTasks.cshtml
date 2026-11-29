@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "All Tasks";
+
     Layout = "_EmployeeLayout";
 }
 
@@ -9,13 +10,14 @@
 
     <!-- Page Header -->
     <div class="d-flex justify-content-between align-items-center mb-4">
+
+
         <div>
             <h2>All Tasks</h2>
             <p class="text-muted">View all tasks and collaborate with your colleagues.</p>
         </div>
-        <a asp-action="Index" class="btn btn-outline-primary">
-            <i class="bi bi-list-check me-1"></i> My Tasks
-        </a>
+
+        <a asp-action="Index" class="btn btn-outline-primary"><i class="bi bi-list-check me-1"></i> My Tasks</a>
     </div>
 
     <!-- Search and Filters -->
@@ -26,6 +28,7 @@
             <div class="row g-3">
 
                 <div class="col-md-4">
+
                     <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Search tasks..." id="searchIn" />
                 </div>
 
@@ -54,6 +57,7 @@
                     <select name="priority" class="form-select">
 
                         <option value="All">All Priorities</option>
+
                         @foreach (var item in new[] { "Low", "Medium", "High" })
                         {
                             if (ViewBag.Priority == item)
