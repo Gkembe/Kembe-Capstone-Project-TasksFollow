@@ -1,0 +1,225 @@
+﻿
+@model TasksFollow.Models.ApplicationUser
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<TasksFollow.Models.ApplicationUser> UserManager
+
+@{
+    ViewData["Title"] = "Administrator Details";
+    Layout = "_AdminLayout";
+}
+
+<div class="company-create-page">
+
+    <!-- Page header -->
+    <div class="company-page-header mb-4">
+        <div>
+            <h1>Administrator Details</h1>
+            <p>View and manage administrator account information.</p>
+        </div>
+
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Back
+        </a>
+    </div>
+
+    <!-- Success message -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            <i class="bi bi-check-circle me-2"></i>
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <!-- Error message -->
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            <i class="bi bi-exclamation-circle me-2"></i>
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <div class="card shadow-sm border-0 admin-details-card">
+        <div class="card-body p-4">
+
+            <!-- Administrator profile -->
+            <div class="admin-profile-header">
+                <div class="admin-profile-icon">
+                    <i class="bi bi-person-badge"></i>
+                </div>
+
+                <div class="flex-grow-1">
+                    <h3>@Model.FirstName @Model.MiddleName @Model.LastName</h3>
+                    <p class="text-muted mb-2">System Administrator</p>
+
+                    @if (Model.IsActive)
+                    {
+                        <span class="company-status company-status-active">
+                            <i class="bi bi-circle-fill"></i> Active
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="company-status company-status-inactive">
+                            <i class="bi bi-circle-fill"></i> Inactive
+                        </span>
+                    }
+                </div>
+            </div>
+
+            <!-- Administrator management actions -->
+            <div class="d-flex gap-2 flex-wrap mt-4">
+
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+                    <i class="bi bi-pencil-square me-1"></i> Edit
+                </a>
+
+                @if (UserManager.GetUserId(User) != Model.Id)
+                {
+                    <a asp-action="ResetPassword" asp-route-id="@Model.Id" class="btn btn-warning">
+                        <i class="bi bi-key me-1"></i> Reset Password
+                    </a>
+
+                    @if (Model.IsActive)
+                    {
+                        <form asp-action="Deactivate" asp-route-id="@Model.Id" method="post"
+                              onsubmit="return confirm('Are you sure you want to deactivate this administrator?');">
+
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-person-x me-1"></i> Deactivate
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <form asp-action="Activate" asp-route-id="@Model.Id" method="post"
+                              onsubmit="return confirm('Are you sure you want to activate this administrator?');">
+
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-person-check me-1"></i> Activate
+                            </button>
+                        </form>
+                    }
+                }
+            </div>
+
+            <!-- Inactive account warning -->
+            @if (!Model.IsActive)
+            {
+                <div class="alert alert-danger mt-4">
+                    <i class="bi bi-shield-lock me-2"></i>
+                    This administrator account is deactivated and cannot log in to TasksFollow.
+                </div>
+            }
+
+            <hr class="my-4" />
+
+            <!-- Personal information -->
+            <h5 class="admin-section-title">
+                <i class="bi bi-person me-2"></i>Personal Information
+            </h5>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 admin-info-item">
+                    <label>First Name</label>
+                    <p>@Model.FirstName</p>
+                </div>
+
+                <div class="col-md-6 admin-info-item">
+                    <label>Last Name</label>
+                    <p>@Model.LastName</p>
+                </div>
+
+                <div class="col-md-6 admin-info-item">
+                    <label>Middle Name</label>
+
+                    @if (string.IsNullOrWhiteSpace(Model.MiddleName))
+                    {
+                        <p class="text-muted">Not provided</p>
+                    }
+                    else
+                    {
+                        <p>@Model.MiddleName</p>
+                    }
+                </div>
+
+                <div class="col-md-6 admin-info-item">
+                    <label>Phone Number</label>
+
+                    @if (string.IsNullOrWhiteSpace(Model.PhoneNumber))
+                    {
+                        <p class="text-muted">Not provided</p>
+                    }
+                    else
+                    {
+                        <p>@Model.PhoneNumber</p>
+                    }
+                </div>
+
+                <div class="col-md-6 admin-info-item">
+                    <label>Email Address</label>
+                    <p>@Model.Email</p>
+                </div>
+
+                <div class="col-md-6 admin-info-item">
+                    <label>Username</label>
+                    <p>@Model.UserName</p>
+                </div>
+            </div>
+
+            <hr class="my-4" />
+
+            <!-- Account information -->
+            <h5 class="admin-section-title">
+                <i class="bi bi-shield-lock me-2"></i>Account Information
+            </h5>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 admin-info-item">
+                    <label>Role</label>
+                    <p><span class="badge bg-primary">Admin</span></p>
+                </div>
+
+                <div class="col-md-6 admin-info-item">
+                    <label>Access Level</label>
+                    <p>System-wide access</p>
+                </div>
+
+                <div class="col-md-6 admin-info-item">
+                    <label>Account Status</label>
+
+                    @if (Model.IsActive)
+                    {
+                        <p class="text-success">Active</p>
+                    }
+                    else
+                    {
+                        <p class="text-danger">Inactive</p>
+                    }
+                </div>
+
+                <div class="col-md-6 admin-info-item">
+                    <label>Login Access</label>
+
+                    @if (Model.IsActive)
+                    {
+                        <p class="text-success">Enabled</p>
+                    }
+                    else
+                    {
+                        <p class="text-danger">Blocked</p>
+                    }
+                </div>
+
+                
+            </div>
+        </div>
+    </div>
+</div>

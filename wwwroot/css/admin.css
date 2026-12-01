@@ -1109,3 +1109,86 @@ body {
             width: 100%;
         }
 }
+
+
+
+/* Administrator profile header */
+.admin-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+    .admin-profile-header h3, .admin-profile-header h4 {
+        color: #14213d;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+.admin-profile-icon {
+    width: 75px;
+    height: 75px;
+    flex-shrink: 0;
+    background: #dbeafe;
+    color: #2563eb;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .admin-profile-icon i {
+        font-size: 35px;
+    }
+
+/* Administrator information */
+.admin-details-card {
+    border-radius: 12px;
+}
+
+.admin-section-title {
+    color: #14213d;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+    .admin-section-title i {
+        color: #2563eb;
+    }
+
+.admin-info-item label {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.admin-info-item p {
+    color: #14213d;
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Responsive design */
+@media (max-width: 576px) {
+    .admin-profile-header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .admin-profile-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+        .admin-profile-icon i {
+            font-size: 28px;
+        }
+
+    .admin-profile-header .btn {
+        width: 100%;
+    }
+}

@@ -112,47 +112,65 @@ public class LoginModel : PageModel
 
         if (ModelState.IsValid)
         {
-            // This doesn't count login failures towards account lockout
-            // To enable password failures to trigger account lockout, set lockoutOnFailure: true
+            // Find the user by email
+            var user = await _userManager.FindByEmailAsync(Input.Email);
+
+            // Prevent inactive users from logging in
+            if (user != null && !user.IsActive)
+            {
+                ModelState.AddModelError(string.Empty, "Invalid login attempt. Please contact support if the problem persists.");
+                return Page();
+            }
+
+            // Attempt to log in
             var result = await _signInManager.PasswordSignInAsync(Input.Email, Input.Password, Input.RememberMe, lockoutOnFailure: false);
+
             if (result.Succeeded)
             {
-                var user = await _userManager.FindByEmailAsync(Input.Email);
+                _logger.LogInformation("User logged in.");
 
+                // Redirect administrator to the Admin Dashboard
                 if (user != null && await _userManager.IsInRoleAsync(user, "Admin"))
                 {
                     return RedirectToAction("Index", "AdminDashboard");
                 }
 
+                // Redirect manager to the Manager Dashboard
                 if (user != null && await _userManager.IsInRoleAsync(user, "Manager"))
                 {
                     return RedirectToAction("Index", "ManagerDashboard");
                 }
 
+                // Redirect employee to the Employee Dashboard
                 if (user != null && await _userManager.IsInRoleAsync(user, "Employee"))
                 {
                     return RedirectToAction("Index", "EmployeeDashboard");
                 }
-                _logger.LogInformation("User logged in.");
+
                 return LocalRedirect(returnUrl);
             }
+
+            // Check if two-factor authentication is required
             if (result.RequiresTwoFactor)
             {
                 return RedirectToPage("./LoginWith2fa", new { ReturnUrl = returnUrl, RememberMe = Input.RememberMe });
             }
+
+            // Check if the account is locked
             if (result.IsLockedOut)
             {
                 _logger.LogWarning("User account locked out.");
                 return RedirectToPage("./Lockout");
             }
-            else
-            {
-                ModelState.AddModelError(string.Empty, "Invalid login attempt.");
-                return Page();
-            }
+
+            // Display an error message when login fails
+            ModelState.AddModelError(string.Empty, "Invalid login attempt.");
+            return Page();
         }
 
-        // If we got this far, something failed, redisplay form
         return Page();
     }
+
+        // If we got this far, something failed, redisplay form
+   
 }
